@@ -1,4 +1,4 @@
-"""Safe handlers that reuse existing agents and RAG services."""
+"""Safe handlers that reuse existing agents."""
 
 from __future__ import annotations
 
@@ -25,7 +25,6 @@ from tools.mcp_tools.schemas import (
     HostInput,
     NetworkDiagnoseInput,
     PortCheckInput,
-    RAGSearchInput,
     SecurityAssessmentInput,
     TCPCheckInput,
     TLSInspectInput,
@@ -251,24 +250,6 @@ def cve_lookup(query: str, limit: int = 10, severity: str | None = None) -> dict
         "query": result.query,
         "cve_ids": list(result.cve_ids),
         "vulnerabilities": list(result.vulnerabilities),
-    }
-
-
-@safe_handler
-def search_cve_knowledge(
-    query: str, limit: int = 5, severity: str | None = None
-) -> dict:
-    request = RAGSearchInput(query=query, limit=limit, severity=severity)
-    from tools.RAG.Retriever.retrieval import search_cves
-
-    return {
-        "results": search_cves.invoke(
-            {
-                "query": request.query,
-                "limit": request.limit,
-                "severity": request.severity,
-            }
-        )
     }
 
 

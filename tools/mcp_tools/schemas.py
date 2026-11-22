@@ -95,28 +95,6 @@ class CVELookupInput(BaseModel):
         return value
 
 
-class RAGSearchInput(BaseModel):
-    query: str = Field(min_length=1, max_length=500)
-    limit: int = Field(default=5, ge=1, le=20, strict=True)
-    severity: str | None = Field(default=None)
-
-    @field_validator("query")
-    @classmethod
-    def non_blank_query(cls, value: str) -> str:
-        value = value.strip()
-        if not value:
-            raise ValueError("Query must not be blank.")
-        return value
-
-    @field_validator("severity")
-    @classmethod
-    def valid_severity(cls, value: str | None) -> str | None:
-        if value is None:
-            return None
-        value = value.strip().upper()
-        if value not in {"LOW", "MEDIUM", "HIGH", "CRITICAL"}:
-            raise ValueError("Severity must be LOW, MEDIUM, HIGH, or CRITICAL.")
-        return value
 
 
 class SecurityAssessmentInput(AuthorizedTargetInput):

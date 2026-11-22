@@ -18,6 +18,5 @@ class OrchestratorState(TypedDict, total=False):
     results: dict[str, Any]
     execution_trace: list[dict[str, Any]]
     findings: list[dict[str, Any]]
-    rag_results: list[dict[str, Any]]
     nvd_results: list[dict[str, Any]]
     assessment: dict[str, Any]

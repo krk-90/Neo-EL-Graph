@@ -39,7 +39,6 @@ are not a substitute for backend authentication.
 | `tls_inspect_tool` | Inspect a TLS certificate and negotiated protocol |
 | `network_diagnose_tool` | Run ping, route, and TCP diagnostics |
 | `cve_lookup_tool` | Query the NVD API agent |
-| `search_cve_knowledge_tool` | Search the existing Chroma/RAG index |
 | `security_assessment_tool` | Run the LangGraph workflow and optional keyword correlation |
 
 Handlers return an envelope containing `status`, `tool`, `duration_ms`, `output`,

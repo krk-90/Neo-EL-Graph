@@ -44,7 +44,7 @@ def main() -> None:
     parser.add_argument(
         "--keyword",
         action="append",
-        help="Product, service, or vulnerability keyword for NVD/RAG correlation",
+        help="Product, service, or vulnerability keyword for NVD correlation",
     )
     args = parser.parse_args()
 

@@ -162,7 +162,6 @@ class OrchestratorTests(unittest.TestCase):
             "tls_inspect_tool",
             "network_diagnose_tool",
             "cve_lookup_tool",
-            "search_cve_knowledge_tool",
             "security_assessment_tool",
         }
         self.assertEqual(expected, tools)

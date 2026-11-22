@@ -13,9 +13,8 @@ ruff check .
 ```
 
 The automated tests use mocked network operations and NVD responses. They do not
-scan real hosts, make live NVD requests, or require a populated Chroma index.
-They cover authorization, request routing, runtime configuration, MCP
-registration, agent errors, RAG processing, guardrails, and evaluation metrics.
+scan real hosts or make live NVD requests. They cover authorization, request
+routing, runtime configuration, MCP registration, and agent errors.
 
 For an optional local MCP smoke check, start the server in one terminal:
 
@@ -29,5 +28,4 @@ to test. A local TLS timeout is an inconclusive connectivity result, not a
 certificate finding.
 
 See [EVALUATION.md](EVALUATION.md) for the deterministic routing and
-authorization dataset and [the RAG evaluation notes](tools/RAG/Evaluation/README.md)
-for retrieval and generation metrics.
+authorization dataset.

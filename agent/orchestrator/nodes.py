@@ -260,7 +260,6 @@ def execute_node(state: dict) -> dict:
 def correlate_node(state: dict) -> dict:
     nvd = NVDApiAgent()
     nvd_results = []
-    rag_results = []
     findings = []
     evidence = state.get("keywords") or []
 
@@ -300,29 +299,12 @@ def correlate_node(state: dict) -> dict:
                 }
             )
 
-        try:
-            from tools.RAG.Retriever.retrieval import search_cves
-
-            rag_results = search_cves.invoke({"query": query, "limit": 5})
-        except Exception as exc:
-            rag_results = []
-            state["execution_trace"].append(
-                {
-                    "agent": "rag_correlation",
-                    "status": "failure",
-                    "error_category": type(exc).__name__,
-                    "timestamp": utc_now(),
-                }
-            )
-
     state["nvd_results"] = nvd_results
-    state["rag_results"] = rag_results
     state["findings"] = findings
     state["execution_trace"] = list(state.get("execution_trace", [])) + [
         {
             "node": "correlate",
             "nvd_result_count": len(nvd_results),
-            "rag_result_count": len(rag_results),
             "timestamp": utc_now(),
         }
     ]

@@ -3,8 +3,6 @@
 ## Runtime components
 
 - `agent/nvd_api_agent.py` remains the single NVD 2.0 integration.
-- `tools/RAG/` contains optional Chroma ingestion, hybrid retrieval, reranking,
-  generation, evaluation, and guardrails.
 - `agent/network/` contains authorization, discovery, DNS, TCP, TLS, and
   diagnostics agents.
 - `agent/orchestrator/` classifies requests, validates targets, runs selected
@@ -22,7 +20,7 @@ while preserving the hostname for TLS SNI and verification.
 
 Failures are preserved in the execution trace and mark assessments as partial.
 An open port is not evidence that a vulnerability affects the target. Optional
-NVD/RAG correlation runs only when keywords are supplied.
+NVD correlation runs only when keywords are supplied.
 
 ## Trust boundary
 

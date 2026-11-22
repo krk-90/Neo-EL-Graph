@@ -12,7 +12,6 @@ from tools.mcp_tools.handlers import (
     network_discover,
     ping_host,
     port_check,
-    search_cve_knowledge,
     security_assessment,
     tcp_check,
     tls_inspect,
@@ -84,13 +83,6 @@ def network_diagnose_tool(
 @mcp.tool(description="Look up CVE information from the existing NVD API agent.")
 def cve_lookup_tool(query: str, limit: int = 10, severity: str | None = None) -> dict:
     return cve_lookup(query, limit, severity)
-
-
-@mcp.tool(description="Search the existing Chroma and RAG CVE knowledge base.")
-def search_cve_knowledge_tool(
-    query: str, limit: int = 5, severity: str | None = None
-) -> dict:
-    return search_cve_knowledge(query, limit, severity)
 
 
 @mcp.tool(

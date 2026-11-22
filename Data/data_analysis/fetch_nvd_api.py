@@ -104,7 +104,7 @@ def merge_cves(
 def main() -> None:
     load_dotenv(PROJECT_ROOT / ".env")
     parser = argparse.ArgumentParser(
-        description="Fetch CVEs from the NVD 2.0 API and update the RAG dataset."
+        description="Fetch CVEs from the NVD 2.0 API and update the CVE dataset."
     )
     parser.add_argument(
         "cve_ids",
