@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chat with Neo-EL-Graph to look up CVEs or run authorized network checks.">
+    <title>Neo-EL-Graph | Security assistant</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/js/app.mjs"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Neo-EL-Graph</p>
+          <h1>Security assistant</h1>
+          <p class="subheading">Ask about vulnerabilities or describe an authorized network check.</p>
+        </div>
+        <div class="health-control">
+          <span id="health-status" class="health-status" role="status" aria-live="polite">
+            Checking service status...
+          </span>
+          <button id="refresh-health" class="button button-secondary" type="button">
+            Check status
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="access-card" aria-labelledby="access-heading">
+          <div class="section-heading">
+            <div>
+              <h2 id="access-heading">API access</h2>
+              <p>Enter the local API token configured in your <code>.env</code>.</p>
+            </div>
+          </div>
+          <label for="api-token">API token</label>
+          <input
+            id="api-token"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="API_TOKEN"
+          >
+          <p class="field-help">The token and conversation are kept in this tab's memory only.</p>
+        </section>
+
+        <section class="chat-card" aria-labelledby="conversation-heading">
+          <div class="chat-heading">
+            <div>
+              <h2 id="conversation-heading">Conversation</h2>
+              <p class="field-help">The orchestrator selects an agent and asks for missing details.</p>
+            </div>
+            <button id="clear-chat" class="button button-secondary" type="button">
+              Clear conversation
+            </button>
+          </div>
+
+          <div
+            id="chat-messages"
+            class="chat-messages"
+            role="log"
+            aria-label="Conversation messages"
+            aria-live="polite"
+            aria-relevant="additions"
+            aria-atomic="false"
+          >
+            <article class="message message-assistant">
+              <p class="message-label">Assistant</p>
+              <p class="message-copy">
+                I can look up CVEs or route checks to DNS, ports and services, TLS,
+                diagnostics, or network discovery. Describe the task; if a target is
+                missing, I will ask for it.
+              </p>
+            </article>
+          </div>
+
+          <div id="loading-status" class="loading-status" role="status" aria-live="polite" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Routing your request to the right agent...</span>
+          </div>
+
+          <div id="request-error" class="request-error" role="alert" hidden>
+            <p id="request-error-message"></p>
+            <button id="retry-request" class="button button-secondary" type="button" hidden>
+              Retry request
+            </button>
+          </div>
+
+          <form id="chat-form" novalidate>
+            <label for="chat-input">Your message</label>
+            <textarea
+              id="chat-input"
+              name="message"
+              maxlength="2000"
+              rows="3"
+              required
+              placeholder="Ask a question or describe a check..."
+              aria-describedby="input-help"
+            ></textarea>
+            <div class="composer-footer">
+              <p id="input-help" class="field-help">
+                Enter to send; Shift+Enter for a new line. Targets must be in the server allowlist.
+              </p>
+              <button id="send-button" class="button button-primary" type="submit">Send</button>
+            </div>
+          </form>
+
+          <dialog id="clear-dialog" class="confirm-dialog" aria-labelledby="clear-dialog-title">
+            <form method="dialog">
+              <h2 id="clear-dialog-title">Clear this conversation?</h2>
+              <p>The messages and temporary request context will be removed from this page.</p>
+              <div class="dialog-actions">
+                <button class="button button-secondary" value="cancel">Keep conversation</button>
+                <button id="confirm-clear" class="button button-danger" value="clear">Clear</button>
+              </div>
+            </form>
+          </dialog>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>Single-user prototype. No account or conversation history is stored.</p>
+      </footer>
+    </div>
+  </body>
+</html>

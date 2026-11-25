@@ -1,14 +1,19 @@
 # Security boundaries and deployment notes
 
-This project is a pre-backend prototype. Its MCP HTTP endpoint is intended for
-local development and binds to `127.0.0.1` by default. Do not expose it directly
-to an untrusted network: it has no caller authentication or server-side identity
-authorization.
+The MCP HTTP endpoint is intended for local development and binds to
+`127.0.0.1` by default. Do not expose it directly to an untrusted network: it
+has no caller authentication or server-side identity authorization.
 
-Network tools require an explicit caller-supplied authorization scope. A future
-backend must derive allowed scopes from authenticated identity and enforce them
-server-side; a client-provided `authorized_targets` value is not proof of
-permission.
+The Node.js API requires a bearer `API_TOKEN`. Network assessment additionally
+requires a configured `AUTHORIZED_TARGETS` allowlist. Its scope is fixed by the
+server and does not trust client-provided `authorized_targets`. This is a shared
+deployment token and static allowlist, not per-user identity authorization;
+keep the API behind appropriate network access controls and use narrow scopes.
+If the token or assessment allowlist is missing, the corresponding endpoint is
+disabled.
+
+The standalone Python CLI and MCP tools still accept caller-supplied
+authorization scopes; those scopes are not proof of permission.
 
 The agents reject cloud metadata addresses, loopback/link-local, multicast,
 unspecified addresses, oversized CIDRs, and targets outside the supplied scope.

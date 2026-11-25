@@ -12,9 +12,26 @@ Run the configured Ruff checks after installing `requirements-dev.txt`:
 ruff check .
 ```
 
+Run Node.js worker and HTTP API integration tests:
+
+```bash
+npm test
+```
+
 The automated tests use mocked network operations and NVD responses. They do not
 scan real hosts or make live NVD requests. They cover authorization, request
-routing, runtime configuration, MCP registration, and agent errors.
+routing, runtime configuration, MCP registration, and agent errors. The Node.js
+integration tests start the persistent worker and verify concurrent request
+correlation, API authorization, workflow errors, crash detection, and shutdown.
+
+Build the container and check the health endpoint when Docker is available:
+
+```bash
+docker build -t neo-el-graph .
+docker run --rm -p 3000:3000 --env-file .env neo-el-graph
+```
+
+Then request `http://localhost:3000/health`.
 
 For an optional local MCP smoke check, start the server in one terminal:
 

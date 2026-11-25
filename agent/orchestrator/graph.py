@@ -30,6 +30,9 @@ def build_network_graph():
     return graph.compile()
 
 
+NETWORK_GRAPH = build_network_graph()
+
+
 def run_security_assessment(
     request: str,
     target: str | None = None,
@@ -49,4 +52,4 @@ def run_security_assessment(
         "keywords": keywords or [],
         "execution_trace": [],
     }
-    return build_network_graph().invoke(initial)
+    return NETWORK_GRAPH.invoke(initial)

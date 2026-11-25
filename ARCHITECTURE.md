@@ -7,6 +7,10 @@
   diagnostics agents.
 - `agent/orchestrator/` classifies requests, validates targets, runs selected
   agents concurrently, correlates optional keywords, and returns partial results.
+- `agent/worker.py` serves assessment and NVD requests over JSON Lines and loads
+  the compiled LangGraph once.
+- `index.js` is the HTTP API. `python-worker.js` owns the persistent Python
+  child process and matches concurrent HTTP requests to worker responses by ID.
 - `tools/mcp_tools/` exposes the same capabilities through the official MCP SDK.
 - `agent/config.py` loads non-secret runtime defaults from `config.yml`; shell
   environment variables and `.env` values override those defaults.
@@ -24,7 +28,8 @@ NVD correlation runs only when keywords are supplied.
 
 ## Trust boundary
 
-The MCP server is a local development interface, not an authenticated backend.
-It binds to loopback by default. `authorized_targets` is caller-supplied input,
-not proof of authorization; a future network-facing backend must authenticate
-callers and enforce server-side scopes before invoking these agents.
+The MCP server remains a local development interface and binds to loopback by
+default. The Node.js assessment endpoint requires a bearer `API_TOKEN` and uses
+the server-configured `AUTHORIZED_TARGETS` allowlist; client-supplied scopes are
+rejected. Deployments should use a strong token, narrow scopes, and appropriate
+network-level access controls.
